@@ -14,6 +14,9 @@ export function validPublicKey(value: unknown): value is string {
   return typeof value === "string" && /^(02|03)[a-f0-9]{64}$/.test(value);
 }
 
+/** VanLink is this same product in its own subdomain; it uses these accounts and wallets. */
+const VANLINK_ORIGIN = "https://vanlink.vandefi.live";
+
 export function allowedOrigin(origin: string | null, canonical: string) {
-  return origin === canonical;
+  return origin === canonical || (origin === VANLINK_ORIGIN && canonical === "https://vandefi.live");
 }

@@ -14,7 +14,9 @@ test("device key values are bounded and constant-time comparison rejects mismatc
 });
 test("start rejects foreign origins and malformed public keys", () => {
   assert.equal(allowedOrigin("https://vandefi.live", "https://vandefi.live"), true);
-  for (const origin of [null, "https://vandefi.live.attacker.tld", "http://vandefi.live"]) assert.equal(allowedOrigin(origin, "https://vandefi.live"), false);
+  assert.equal(allowedOrigin("https://vanlink.vandefi.live", "https://vandefi.live"), true);
+  assert.equal(allowedOrigin("https://vanlink.vandefi.live", "https://otra.example"), false);
+  for (const origin of [null, "https://vandefi.live.attacker.tld", "http://vandefi.live", "http://vanlink.vandefi.live", "https://otro.vandefi.live", "https://vanlink.vandefi.live.attacker.tld"]) assert.equal(allowedOrigin(origin, "https://vandefi.live"), false);
   assert.equal(validPublicKey("02" + "ab".repeat(32)), true);
   for (const input of [null, 123, "04" + "ab".repeat(32), "02", "02" + "zz".repeat(32)]) assert.equal(validPublicKey(input), false);
 });
